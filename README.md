@@ -37,7 +37,7 @@ git clone https://github.com/Everson1409/lista-tarefas-test-unitarios.git
 Entre na pasta do projeto:
 
 ```bash
-cd lista-tarefas
+cd lista-tarefas-test-unitarios
 ```
 
 Instale as dependências:
