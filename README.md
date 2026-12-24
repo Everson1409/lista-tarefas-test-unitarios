@@ -31,7 +31,7 @@ O objetivo é permitir que o usuário organize suas tarefas, acompanhe o que já
 Primeiro, clone o repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/Everson1409/lista-tarefas-test-unitarios.git
 ```
 
 Entre na pasta do projeto:
