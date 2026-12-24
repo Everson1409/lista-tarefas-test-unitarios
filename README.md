@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lista de Tarefas
 
-## Getting Started
+## Sobre o projeto
 
-First, run the development server:
+Aplicação web desenvolvida como atividade prática do curso de Desenvolvimento Full Stack da EBAC, utilizando Next.js e TypeScript.
+
+O objetivo é permitir que o usuário organize suas tarefas, acompanhe o que já foi concluído e visualize a quantidade de tarefas pendentes.
+
+## Funcionalidades
+
+- Listar tarefas cadastradas.
+- Adicionar novas tarefas.
+- Excluir tarefas.
+- Marcar tarefas como concluídas.
+- Desmarcar tarefas concluídas.
+- Visualizar a quantidade total de tarefas.
+- Acompanhar a quantidade de tarefas concluídas e pendentes.
+- Impedir o cadastro de tarefas vazias.
+
+## Tecnologias utilizadas
+
+- Next.js 15
+- React
+- TypeScript
+- Jest
+- React Testing Library
+- Testing Library Jest DOM
+
+## Como instalar o projeto
+
+Primeiro, clone o repositório:
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd lista-tarefas
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+## Como executar a aplicação
+
+Inicie o servidor de desenvolvimento:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Depois, acesse:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como executar os testes
 
-## Learn More
+Para executar todos os testes:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para executar os testes e gerar o relatório de cobertura:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm test -- --coverage
+```
 
-## Deploy on Vercel
+## Testes automatizados
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Foram desenvolvidos testes para verificar:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Renderização da página.
+- Adição e exclusão de tarefas.
+- Conclusão e desmarcação de tarefas.
+- Atualização dos contadores.
+- Validação do campo de cadastro.
+- Funcionamento isolado do hook de contagem.
+
+A cobertura obtida durante a execução dos testes foi de 100% em Statements, Branches, Functions e Lines.
