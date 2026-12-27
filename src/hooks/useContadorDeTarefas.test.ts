@@ -1,4 +1,5 @@
-import { useContadordeTarefas } from "./useContadordeTarefas";
+import { useContadordeTarefas } from "./useContadorDeTarefas";
+import { renderHook } from "@testing-library/react";
 
 describe ("useContadordeTarefas", () => {
 
@@ -22,12 +23,10 @@ describe ("useContadordeTarefas", () => {
             }
         ]
 
-        const resultado = useContadordeTarefas(listaTeste);
+        const { result } = renderHook(() => useContadordeTarefas(listaTeste));
 
-        expect(resultado.total).toBe(3);
-
-        expect(resultado.concluidas).toBe(2);
-
-        expect(resultado.pendentes).toBe(1);
+        expect(result.current.total).toBe(3);
+        expect(result.current.concluidas).toBe(2);
+        expect(result.current.pendentes).toBe(1);
     });
 })

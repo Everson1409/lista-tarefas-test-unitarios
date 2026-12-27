@@ -110,3 +110,37 @@ test("Verificar se os contadores apresentam os valores corretos ao carregar a li
     expect(screen.getByText("Tarefas Pendentes = 3")).toBeInTheDocument();
     expect(screen.getByText("Total de Tarefas = 4")).toBeInTheDocument();
 })
+
+test("Não deve afetar outras tarefas ao concluir uma nova tarefa depois de excluir outra", () => {
+
+    render(<ListaTarefas tarefasIniciais={tarefas}/>);
+
+    const tarefa = screen.getByText("Praticar TypeScript").closest("li");
+
+       if (!tarefa) {
+    throw new Error("Tarefa não encontrada");
+    }
+
+    const botaoExcluir = within(tarefa).getByRole("button" , {name: "Excluir"});
+
+    fireEvent.click(botaoExcluir);
+
+    fireEvent.change(
+    screen.getByPlaceholderText("Digite uma nova tarefa"),
+    { target: { value: "Estudar Next.js" } }
+    );
+
+    fireEvent.click(
+    screen.getByRole("button", { name: "Adicionar tarefa" })
+    );
+
+    const novaTarefa = screen.getByText("Estudar Next.js");
+
+    fireEvent.click(novaTarefa);
+
+    expect(novaTarefa).toHaveStyle({ textDecoration: "line-through" });
+
+    expect(screen.getByText("Organizar o portfólio"))
+    .toHaveStyle({ textDecoration: "line-through" });
+
+}); 

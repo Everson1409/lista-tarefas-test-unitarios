@@ -15,6 +15,8 @@ test("Deve adicionar uma tarefa ao clicar no botão" , () => {
     fireEvent.click(
         screen.getByRole("button", {name: "Adicionar tarefa"})
     ); 
+
+    expect(adicionar).toHaveBeenCalledWith("Estudar TypeScript");
 })
 
 test("Não deve adicionar uma tarefa quando o campo estiver vazio" , () => {

@@ -1,7 +1,7 @@
 'use client'
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { NovaTarefa } from "./NovaTarefa";
-import { useContadordeTarefas } from "@/hooks/useContadordeTarefas";
+import { useContadordeTarefas } from "@/hooks/useContadorDeTarefas";
 import type { Tarefa } from "@/data/tarefas";
 
 interface ListaTarefasProps {
@@ -11,14 +11,20 @@ interface ListaTarefasProps {
 export function ListaTarefas({tarefasIniciais}: ListaTarefasProps) {
 
     const [lista ,setLista] = useState(tarefasIniciais);
+    const proximoId = useRef(
+    Math.max(0, ...tarefasIniciais.map((tarefa) => tarefa.id)) + 1
+);
     const contagem = useContadordeTarefas(lista);
 
     function adicionarTarefa(titulo: string){
 
+        const id = proximoId.current;
+        proximoId.current += 1;
+
         setLista((listaAtual) =>[
             ...listaAtual,
             {
-            id: listaAtual.length + 1, titulo, concluida: false
+            id: id, titulo, concluida: false
             }
         ])
     }

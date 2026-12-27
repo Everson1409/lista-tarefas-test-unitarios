@@ -1,5 +1,5 @@
 import Home from "../page";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
 
 test("Verificar se o titulo e uma tarefa aparece quando a pagina é carregada", () => {
