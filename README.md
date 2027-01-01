@@ -6,6 +6,10 @@ Aplicação web desenvolvida como atividade prática do curso de Desenvolvimento
 
 O objetivo é permitir que o usuário organize suas tarefas, acompanhe o que já foi concluído e visualize a quantidade de tarefas pendentes.
 
+## Aplicação publicada
+
+Acesse a aplicação: **[COLOQUE AQUI A URL DA VERCEL]**
+
 ## Funcionalidades
 
 - Listar tarefas cadastradas.
@@ -25,6 +29,28 @@ O objetivo é permitir que o usuário organize suas tarefas, acompanhe o que já
 - Jest
 - React Testing Library
 - Testing Library Jest DOM
+- GitHub Actions
+- Vercel
+
+## Integração e entrega contínua (CI/CD)
+
+O projeto utiliza GitHub Actions para automatizar o processo de integração e entrega contínua.
+
+O pipeline é dividido em três jobs:
+
+**1. Test**
+- Instala as dependências.
+- Executa os testes automatizados com Jest.
+
+**2. Build**
+- Executa o ESLint.
+- Gera a build de produção do Next.js.
+
+**3. Deploy**
+- Publica automaticamente a aplicação na Vercel.
+- Executado após a aprovação dos jobs anteriores, somente em atualizações da branch `main`.
+
+O fluxo garante que a aplicação passe pelos testes e pela validação da build antes de ser publicada.
 
 ## Como instalar o projeto
 
